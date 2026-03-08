@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth Callback</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f5f5f5; }
+        .card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; max-width: 500px; }
+        .code { background: #f0f0f0; padding: 12px 20px; border-radius: 6px; font-family: monospace; font-size: 14px; margin: 16px 0; word-break: break-all; }
+        h1 { color: #333; }
+        p { color: #666; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Authorization Complete</h1>
+        <p>You can copy the authorization code below and close this page.</p>
+        <div class="code" id="code">Reading authorization code...</div>
+        <p id="status"></p>
+    </div>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        const error = params.get('error');
+        const codeEl = document.getElementById('code');
+        const statusEl = document.getElementById('status');
+
+        if (error) {
+            codeEl.textContent = 'Error: ' + error;
+            codeEl.style.color = 'red';
+        } else if (code) {
+            codeEl.textContent = code;
+            statusEl.textContent = 'Authorization code received successfully.';
+        } else {
+            codeEl.textContent = 'No authorization code found in URL.';
+        }
+    </script>
+</body>
+</html>
